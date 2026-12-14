@@ -15,8 +15,8 @@ require_once 'services/SapApiService.php';
 
 $proveedor_sap_id = (string) $_SESSION['proveedor_sap_id'];
 $sociedad = (string) $_SESSION['proveedor_bukrs'];
-$fecha_inicio = date('d/m/Y', strtotime('-30 days'));
-$fecha_fin = date('d/m/Y');
+$fecha_inicio = date('Y-m-d', strtotime('-30 days'));
+$fecha_fin = date('Y-m-d');
 $error = '';
 $partidas_abiertas = [];
 $partidas_cerradas = [];
@@ -60,8 +60,8 @@ if (
     $fechas_validas = $fecha_inicio_obj !== null
         && $fecha_fin_obj !== null;
     if ($fechas_validas) {
-        $fecha_inicio = $fecha_inicio_obj->format('d/m/Y');
-        $fecha_fin = $fecha_fin_obj->format('d/m/Y');
+        $fecha_inicio = $fecha_inicio_obj->format('Y-m-d');
+        $fecha_fin = $fecha_fin_obj->format('Y-m-d');
     }
 
     if ($es_post && !hash_equals($csrf_token, $submitted_csrf_token)) {
@@ -254,11 +254,11 @@ require_once 'templates/header.php';
             <div class="row align-items-end">
                 <div class="col-md-4 mb-3">
                     <label for="fecha_inicio" class="form-label">Desde</label>
-                    <input type="text" class="form-control" id="fecha_inicio" name="fecha_inicio" value="<?php echo $escape($fecha_inicio); ?>" placeholder="dd/mm/aaaa" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" autocomplete="off" required>
+                    <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" value="<?php echo $escape($fecha_inicio); ?>" autocomplete="off" required>
                 </div>
                 <div class="col-md-4 mb-3">
                     <label for="fecha_fin" class="form-label">Hasta</label>
-                    <input type="text" class="form-control" id="fecha_fin" name="fecha_fin" value="<?php echo $escape($fecha_fin); ?>" placeholder="dd/mm/aaaa" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" autocomplete="off" required>
+                    <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" value="<?php echo $escape($fecha_fin); ?>" autocomplete="off" required>
                 </div>
                 <div class="col-md-4 mb-3 d-grid">
                     <button type="submit" class="btn btn-primary">Consultar partidas</button>
@@ -490,7 +490,7 @@ require_once 'templates/header.php';
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="invoice_date" class="form-label">Fecha del documento</label>
-                            <input class="form-control" type="text" id="invoice_date" name="fecha_documento" placeholder="dd/mm/aaaa" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" autocomplete="off" required>
+                            <input class="form-control" type="date" id="invoice_date" name="fecha_documento" autocomplete="off" required>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="invoice_payment_method" class="form-label">Método de pago</label>
